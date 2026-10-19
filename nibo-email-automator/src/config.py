@@ -9,7 +9,6 @@ from enum import Enum
 CLIENT_ENV_VARS = {
     "eva clinica": "NIBO_KEY_EVA_CLINICA",
     "santos e nogueira": "NIBO_KEY_SANTOS_E_NOGUEIRA",
-    "empresa fantasma": "NIBO_KEY_EMPRESA_FANTASMA",  # placeholder client used to test the cost center columns
 }
 
 CLIENTES = {
