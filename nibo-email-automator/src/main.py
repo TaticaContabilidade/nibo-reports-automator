@@ -1,6 +1,6 @@
 import logging
 from src.nibo_client import RouteRequest
-from src.config import CLIENTES
+from src.config import CLIENTES, CLIENTES_EMAILS
 from typing import Any
 from logs.authentication_logs import NiboAuthError 
 from src.userful.generating_documents import generate_reports
@@ -15,10 +15,15 @@ def main():
   email = SendEmail()
 
   for client in CLIENTES:
+    emails = CLIENTES_EMAILS.get(client, [])
+    if not emails:
+      logging.warning(f"Nenhum e-mail cadastrado para {client}, pulando envio.")
+      continue
+
     try:
       data_client = RouteRequest(client).routes_requests()
       file_path = generate_reports(data_client, client)
-      email.send_email(file_path, client)
+      email.send_email(file_path, client, emails)
     except NiboAuthError as error:
       logging.error(f"Erro na autenticacao ({client}): {error}")
       continue

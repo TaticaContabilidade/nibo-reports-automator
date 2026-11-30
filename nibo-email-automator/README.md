@@ -44,10 +44,14 @@ NIBO_KEY_SANTOS_E_NOGUEIRA=...
 EMAIL_GMAIL=...
 GMAIL_APP_PASS=...      # App Password do Gmail (não a senha normal da conta)
 SENDER_EMAIL=...
-RECEIVER_EMAIL=...
+CLIENTES_EMAILS={"eva clinica": ["a@exemplo.com"], "santos e nogueira": ["b@exemplo.com", "c@exemplo.com"]}
 ```
 
 Sem espaço nenhum ao redor do `=` — `NOME=valor`, não `NOME = valor`.
+
+`CLIENTES_EMAILS` é um JSON numa linha só: cada chave é o nome do cliente
+(igual ao de `CLIENT_ENV_VARS`) e o valor é a lista de e-mails que recebem os
+relatórios dele. Cliente sem e-mail cadastrado é pulado (com aviso no log).
 
 Cada cliente novo entra em `CLIENT_ENV_VARS` (`src/config.py`) com o nome da
 env var correspondente; ele só é processado se essa variável existir no
