@@ -1,4 +1,5 @@
 import os
+import json
 from enum import Enum
 
 # Configuração das chaves API's dos clientes da Tatica
@@ -17,6 +18,14 @@ CLIENTES = {
     for name, env_var in CLIENT_ENV_VARS.items()
     if env_var in os.environ
 }
+
+# E-mails de destino de cada cliente, lidos de uma env var em JSON para nao
+# expor dados de contato no repositorio (que e publico). Formato:
+#   CLIENTES_EMAILS={"eva clinica": ["a@x.com"], "santos e nogueira": ["b@x.com"]}
+# As chaves precisam ser iguais aos nomes em CLIENT_ENV_VARS.
+CLIENTES_EMAILS: dict[str, list[str]] = json.loads(
+    os.environ.get("CLIENTES_EMAILS", "{}")
+)
 
 class NiboRoutes(Enum): 
     CONTAS_RECEBIDAS = "https://api.nibo.com.br/empresas/v1/receipts"

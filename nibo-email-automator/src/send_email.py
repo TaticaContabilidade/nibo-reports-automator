@@ -36,7 +36,7 @@ class SendEmail(Logging):
   def __init__(self): 
     super().__init__()
 
-  def send_email(self, file_path: list, enterprise: str) -> None:
+  def send_email(self, file_path: list, enterprise: str, to_addrs: list[str]) -> None:
     try:
       j: int = 0 
       email: str = os.environ["EMAIL_GMAIL"]
@@ -50,12 +50,11 @@ class SendEmail(Logging):
       body: str = TEXTO_EMAIL
       body_text: str = TEXTO_EMAIL_PURO
       from_addr:str = os.environ["SENDER_EMAIL"]
-      to_addrs:str = os.environ["RECEIVER_EMAIL"]
 
       msg: MIMEMultipart = MIMEMultipart()
       msg["Subject"] = subject
       msg["From"] = from_addr
-      msg["To"] = to_addrs
+      msg["To"] = ", ".join(to_addrs)
       
       alternative = MIMEMultipart('alternative')
       alternative.attach(MIMEText(body_text, 'plain', 'utf-8'))
