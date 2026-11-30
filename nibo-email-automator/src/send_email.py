@@ -7,6 +7,31 @@ from email.mime.base import MIMEBase
 from email import encoders
 
 
+TEXTO_EMAIL = """
+<p>Olá!</p>
+<p>Como parte do nosso acompanhamento financeiro, encaminhamos os <b>Relatórios Semanais</b>, com o objetivo de manter você atualizado(a) sobre a movimentação financeira do seu negócio.</p>
+<p>Neste envio, você encontrará um resumo das principais movimentações do período.</p>
+<p>Esses relatórios permitem acompanhar de forma mais clara os compromissos, recebimentos e movimentações financeiras, contribuindo para uma melhor organização e tomada de decisões. Nosso compromisso é proporcionar transparência, controle e previsibilidade financeira, mantendo você informado(a) sobre a saúde financeira do seu negócio.</p>
+<p>Em caso de dúvidas ou necessidade de esclarecimentos sobre alguma movimentação, nossa equipe está à disposição.</p>
+<p>Atenciosamente,<br><b>Equipe de BPO Financeiro</b></p>
+"""
+
+TEXTO_EMAIL_PURO = """Olá!
+
+Como parte do nosso acompanhamento financeiro, encaminhamos os Relatórios Semanais, com o objetivo de manter você atualizado(a) sobre a movimentação financeira do seu negócio.
+
+Neste envio, você encontrará um resumo das principais movimentações do período.
+
+Esses relatórios permitem acompanhar de forma mais clara os compromissos, recebimentos e movimentações financeiras, contribuindo para uma melhor organização e tomada de decisões. Nosso compromisso é proporcionar transparência, controle e previsibilidade financeira, mantendo você informado(a) sobre a saúde financeira do seu negócio.
+
+Em caso de dúvidas ou necessidade de esclarecimentos sobre alguma movimentação, nossa equipe está à disposição.
+
+Atenciosamente,
+Equipe de BPO Financeiro
+"""
+
+
+
 class SendEmail(Logging):
   def __init__(self): 
     super().__init__()
@@ -22,15 +47,20 @@ class SendEmail(Logging):
       server_email.login(email, password)
 
       subject: str = f"Relatórios Semanais - {enterprise}"
-      body: str = "TESTANDO..."
+      body: str = TEXTO_EMAIL
+      body_text: str = TEXTO_EMAIL_PURO
       from_addr:str = os.environ["SENDER_EMAIL"]
       to_addrs:str = os.environ["RECEIVER_EMAIL"]
 
       msg: MIMEMultipart = MIMEMultipart()
       msg["Subject"] = subject
       msg["From"] = from_addr
-      msg["To"] = to_addrs 
-      msg.attach(MIMEText(body, 'plain'))
+      msg["To"] = to_addrs
+      
+      alternative = MIMEMultipart('alternative')
+      alternative.attach(MIMEText(body_text, 'plain', 'utf-8'))
+      alternative.attach(MIMEText(body, 'html', 'utf-8'))
+      msg.attach(alternative)
       
       while j < len(file_path):
         
